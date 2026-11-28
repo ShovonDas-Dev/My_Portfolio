@@ -1,0 +1,6 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="12" fill="#0A0A0A"/>
+  <path d="M17 12H13V36H17" stroke="#C2499A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 12H35V36H31" stroke="#C2499A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="24" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">S</text>
+</svg>
