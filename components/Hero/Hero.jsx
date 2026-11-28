@@ -131,18 +131,18 @@ export default function Hero() {
 
           {/* Availability */}
           <motion.div
-            variants={fadeUpVariants}
-            className="mt-6 flex justify-center lg:justify-start"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-semibold text-ink/80 shadow-sm backdrop-blur">
-              <span aria-hidden="true" className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-success" />
-              </span>
+  variants={fadeUpVariants}
+  className="mt-6 flex justify-center lg:justify-start"
+>
+  <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-semibold text-ink/80 shadow-sm backdrop-blur">
+    <span aria-hidden="true" className="relative flex h-2 w-2">
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+    </span>
 
-              {heroData.availability}
-            </span>
-          </motion.div>
+    {heroData.availability}
+  </span>
+</motion.div>
 
           {/* Action Buttons */}
           <motion.div variants={fadeUpVariants} className="mt-7">
@@ -176,7 +176,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Technology Chips */}
-          <motion.ul
+          {/* <motion.ul
             variants={fadeUpVariants}
             aria-label={heroData.techChipsLabel}
             className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start"
@@ -197,7 +197,7 @@ export default function Hero() {
                 </li>
               );
             })}
-          </motion.ul>
+          </motion.ul> */}
         </motion.div>
 
         {/* Profile Image */}

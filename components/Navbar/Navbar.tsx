@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -13,13 +14,13 @@ type NavLink = {
 const NAV_LINKS: NavLink[] = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
-  { label: "Skills", id: "skills" },
+  { label: "Expertise", id: "expertise" },
   { label: "Projects", id: "projects" },
   { label: "Journey", id: "journey" },
   { label: "Contact", id: "contact" },
 ];
 
-const CTA_LABEL = "Let's talk ";
+const CTA_LABEL = "Let's talk";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,83 +28,67 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>("light");
 
-  // Restore the saved theme, or use the system preference on first visit.
-  // The state update is deferred so server and client HTML start identical.
+  // Restore saved theme
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("shovon-theme");
-    const systemTheme: Theme = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches
-      ? "dark"
-      : "light";
+    const savedTheme = localStorage.getItem("shovon-theme");
+
     const initialTheme: Theme =
       savedTheme === "light" || savedTheme === "dark"
         ? savedTheme
-        : systemTheme;
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
 
+    setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
-
-    const timer = window.setTimeout(() => {
-      setTheme(initialTheme);
-    }, 0);
-
-    return () => window.clearTimeout(timer);
   }, []);
 
-  // Add the blurred background once the page has scrolled a little.
+  // Detect page scroll
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 12);
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  // Keep the active link in sync with the section in the viewport.
+  // Detect active section
   useEffect(() => {
-    const sections: HTMLElement[] = [];
+    const handleScroll = () => {
+      for (const link of NAV_LINKS) {
+        const section = document.getElementById(link.id);
 
-    for (const link of NAV_LINKS) {
-      const section = document.getElementById(link.id);
+        if (!section) continue;
 
-      if (section) {
-        sections.push(section);
-      }
-    }
+        const position = section.getBoundingClientRect();
 
-    if (sections.length === 0) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries.filter((entry) => entry.isIntersecting);
-
-        if (visibleSections.length === 0) {
-          return;
+        if (position.top <= 150 && position.bottom > 150) {
+          setActiveSection(link.id);
+          break;
         }
+      }
+    };
 
-        const mostVisibleSection = visibleSections.sort(
-          (a, b) => b.intersectionRatio - a.intersectionRatio,
-        )[0];
+    handleScroll();
 
-        setActiveSection(mostVisibleSection.target.id);
-      },
-      {
-        rootMargin: "-22% 0px -62% 0px",
-        threshold: [0, 0.15, 0.35],
-      },
-    );
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  // Close the mobile menu with Escape or when the desktop layout returns.
+  // Close mobile menu on Escape or resize
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -126,21 +111,30 @@ export default function Navbar() {
     };
   }, []);
 
+  // Close mobile menu
   const closeMenu = () => {
     setIsMenuOpen(false);
   };
 
+  // Change theme
   const toggleTheme = () => {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+    const nextTheme: Theme =
+      theme === "dark" ? "light" : "dark";
 
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
 
     try {
-      window.localStorage.setItem("shovon-theme", nextTheme);
+      localStorage.setItem("shovon-theme", nextTheme);
     } catch {
-      // Ignore storage errors, such as in private browsing.
+      // Ignore storage errors
     }
+  };
+
+  // Handle navigation click
+  const handleNavClick = (id: string) => {
+    setActiveSection(id);
+    closeMenu();
   };
 
   return (
@@ -152,9 +146,11 @@ export default function Navbar() {
       }`}
     >
       <div className="container-page flex min-h-[76px] items-center justify-between gap-6 max-[740px]:min-h-[68px]">
+
+        {/* Logo */}
         <a
           href="#home"
-          onClick={closeMenu}
+          onClick={() => handleNavClick("home")}
           aria-label="Shovon.dev, home"
           className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[15px] font-extrabold leading-[1.7] tracking-[-0.055em] text-ink"
         >
@@ -163,6 +159,7 @@ export default function Navbar() {
           <span className="text-accent">]</span>
         </a>
 
+        {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
           className="flex items-center gap-[clamp(16px,2.4vw,30px)] max-[740px]:hidden max-[900px]:gap-[15px]"
@@ -174,16 +171,23 @@ export default function Navbar() {
               <a
                 key={link.id}
                 href={`#${link.id}`}
+                onClick={() => handleNavClick(link.id)}
                 aria-current={isActive ? "location" : undefined}
                 className={`relative py-[9px] text-xs font-semibold leading-[1.7] transition-colors duration-200 max-[900px]:text-[11px] ${
-                  isActive ? "text-ink" : "text-muted hover:text-ink"
+                  isActive
+                    ? "text-ink"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 {link.label}
+
+                {/* Active underline */}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 bottom-[3px] h-px origin-left bg-accent transition-transform duration-200 ${
-                    isActive ? "scale-x-100" : "scale-x-0"
+                    isActive
+                      ? "scale-x-100"
+                      : "scale-x-0"
                   }`}
                 />
               </a>
@@ -191,7 +195,10 @@ export default function Navbar() {
           })}
         </nav>
 
+        {/* Right Side Actions */}
         <div className="flex items-center gap-[11px]">
+
+          {/* Theme Button */}
           <button
             type="button"
             onClick={toggleTheme}
@@ -202,19 +209,26 @@ export default function Navbar() {
             <ThemeIcon theme={theme} />
           </button>
 
+          {/* Contact Button */}
           <a
             href="#contact"
+            onClick={() => handleNavClick("contact")}
             className="inline-flex min-h-10 items-center justify-center gap-[11px] rounded-[3px] border border-transparent bg-accent px-4 text-xs font-bold leading-[1.7] tracking-[0.005em] text-white transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(255,87,51,0.2)] max-[740px]:hidden"
           >
             {CTA_LABEL}
             <ArrowUpRightIcon className="h-[15px] w-[15px]" />
           </a>
 
+          {/* Mobile Menu Button */}
           <button
             type="button"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              isMenuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
             onClick={() => setIsMenuOpen((open) => !open)}
             className="hidden size-10 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-accent hover:text-accent max-[740px]:inline-grid"
           >
@@ -223,6 +237,7 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* Mobile Navigation */}
       <nav
         id="mobile-navigation"
         aria-label="Mobile navigation"
@@ -240,10 +255,12 @@ export default function Navbar() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              onClick={closeMenu}
+              onClick={() => handleNavClick(link.id)}
               aria-current={isActive ? "location" : undefined}
               tabIndex={isMenuOpen ? 0 : -1}
-              className="border-b border-line py-3 text-sm leading-[1.7] text-muted"
+              className={`border-b border-line py-3 text-sm leading-[1.7] transition-colors ${
+                isActive ? "text-ink" : "text-muted"
+              }`}
             >
               {link.label}
             </a>
@@ -252,7 +269,7 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          onClick={closeMenu}
+          onClick={() => handleNavClick("contact")}
           tabIndex={isMenuOpen ? 0 : -1}
           className="inline-flex items-center gap-2 border-b border-transparent py-3 text-sm leading-[1.7] text-muted"
         >

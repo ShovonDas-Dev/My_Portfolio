@@ -8,10 +8,9 @@ export const heroData = {
   photoAlt: "Portrait of Shovon Kumar Das",
   role: "MERN Stack Developer",
   headline:
-    "I build full-stack web apps with React, Node.js and MongoDB.",
+    "I build full-stack web apps with React, Next.js, Express.js and MongoDB.",
   description:
-    "I've built a repair-service booking platform, a workout planner and a daily market-price app. Currently looking for a junior developer or internship opportunity.",
-  availability: "Available for work",
+    "I design and build full-stack web apps that are fast, reliable and easy to use. Looking for a junior developer or internship role where I can learn and contribute.",
   buttons: [
     {
       id: "projects",
@@ -23,7 +22,7 @@ export const heroData = {
     {
       id: "cv",
       label: "Download CV",
-      href: "/resume.pdf",
+      href: "/Shovon_Kumar_Das_MERN_Stack_CV.pdf",
       variant: "secondary",
       icon: "download",
       download: true,
@@ -46,9 +45,10 @@ export const heroData = {
       // TODO: Replace this placeholder with your LinkedIn profile URL.
       id: "linkedin",
       label: "LinkedIn",
-      href: "#",
+      href: "https://linkedin.com/in/shovonkumardas",
     },
   ],
+  
   techChipsLabel: "Core technologies",
   techChips: [
     { id: "react", label: "React & Next.js", icon: "atom" },
@@ -62,4 +62,5 @@ export const heroData = {
   ],
   scrollIndicator: "Scroll to explore",
   scrollAriaLabel: "Scroll to the About section",
+  availability: "Available for work",
 };

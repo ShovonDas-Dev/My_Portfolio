@@ -1,4 +1,5 @@
 import About from "@/components/About/About";
+import Contact from "@/components/Contact/Contact";
 import DevelopmentJourney from "@/components/DevelopmentJourney/DevelopmentJourney";
 import Education from "@/components/Education/Education";
 import Expertise from "@/components/Expertise/Expertise";
@@ -16,6 +17,7 @@ export default function Page() {
       {/* <Projects /> */}
       <FeaturedProjects />
       <DevelopmentJourney />
+      <Contact />
     </>
   );
 }
