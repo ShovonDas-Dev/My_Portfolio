@@ -5,7 +5,7 @@
 // To add more social cards, add another item to `socialLinks` with a full URL.
 
 const email = "shovonkumar.das@outlook.com";
-const linkedin = "www.linkedin.com/in/shovonkumardas";
+const linkedin = "https://www.linkedin.com/in/shovonkumardas";
 const github = "https://github.com/ShovonDas-Dev";
 
 export const contactData = {
