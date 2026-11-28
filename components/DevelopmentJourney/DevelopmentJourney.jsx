@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   journeyContent,
-  journeyProjects,
+
   journeyStats,
   journeySteps,
 } from "@/data/journeyData";

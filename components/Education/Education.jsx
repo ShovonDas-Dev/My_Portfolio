@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { educationSection } from "@/data/educationData";
-import { animations, reducedAnimations, viewportOnce } from "./animations";
+import { animations, viewportOnce } from "./animations";
 import EducationHeader from "./EducationHeader";
 import ColumnHeader from "./ColumnHeader";
 import EducationCard from "./EducationCard";
@@ -10,8 +10,8 @@ import CourseCard from "./CourseCard";
 
 // Two equal columns on desktop; stacked Education then Courses on mobile.
 export default function Education() {
-  const prefersReducedMotion = useReducedMotion();
-  const motionStyles = prefersReducedMotion ? reducedAnimations : animations;
+  
+  const motionStyles = animations;
 
   // Columns are described here only to keep the JSX short and readable.
   const columns = [

@@ -14,7 +14,6 @@ export default function Page() {
       <About />
       <Expertise />
       <Education />
-      {/* <Projects /> */}
       <FeaturedProjects />
       <DevelopmentJourney />
       <Contact />
