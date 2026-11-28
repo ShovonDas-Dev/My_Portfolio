@@ -20,12 +20,14 @@ export default function DevelopmentJourney() {
   useEffect(() => {
     const updateProgress = () => {
       const timeline = timelineRef.current;
-
+      
       if (!timeline) return;
 
       const rect = timeline.getBoundingClientRect();
+      console.log(rect)
 
       // The line starts filling when the timeline reaches 65% of the screen.
+      console.log(window.innerHeight)
       const filled = ((window.innerHeight * 0.65 - rect.top) / rect.height) * 100;
 
       setProgress(Math.min(100, Math.max(0, filled)));
@@ -34,7 +36,7 @@ export default function DevelopmentJourney() {
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
-
+    console.log(window)
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
@@ -60,11 +62,12 @@ export default function DevelopmentJourney() {
 
           <ol ref={timelineRef} aria-label={journeyContent.timelineLabel} className="list-none">
             {journeySteps.map((step, index) => (
+              
               <JourneyStep
                 key={step.id}
                 step={step}
                 index={index}
-                projects={journeyProjects}
+                // projects={journeyProjects}
                 contactHref={journeyContent.contactHref}
                 contactButtonLabel={journeyContent.contactButtonLabel}
               />

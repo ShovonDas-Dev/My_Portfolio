@@ -12,34 +12,34 @@ export const journeyContent = {
 
 export const journeyStats = [
   { value: 3, label: "Years of learning" },
-  { value: 3, label: "Projects built" },
+  { value: 15+""+"", label: "Projects built" },
   { value: 4, label: "Core technologies" },
 ];
 
 // These links are reused from the existing projects data.
-export const journeyProjects = [
-  {
-    id: "reparo",
-    title: "Reparo",
-    type: "Full stack",
-    linkLabel: "Live demo",
-    liveUrl: "https://reparo-client.vercel.app/",
-  },
-  {
-    id: "fitlog",
-    title: "FitLog",
-    type: "Frontend only",
-    linkLabel: "Live demo",
-    liveUrl: "https://fitlog96.vercel.app/",
-  },
-  {
-    id: "bazardor",
-    title: "BazarDor",
-    type: "Full stack",
-    linkLabel: "Live demo",
-    liveUrl: "https://bazar-dor-yp8h.vercel.app/",
-  },
-];
+// export const journeyProjects = [
+//   {
+//     id: "reparo",
+//     title: "Reparo",
+//     type: "Full stack",
+//     linkLabel: "Live demo",
+//     liveUrl: "https://reparo-client.vercel.app/",
+//   },
+//   {
+//     id: "fitlog",
+//     title: "FitLog",
+//     type: "Frontend only",
+//     linkLabel: "Live demo",
+//     liveUrl: "https://fitlog96.vercel.app/",
+//   },
+//   {
+//     id: "bazardor",
+//     title: "BazarDor",
+//     type: "Full stack",
+//     linkLabel: "Live demo",
+//     liveUrl: "https://bazar-dor-yp8h.vercel.app/",
+//   },
+// ];
 
 export const journeySteps = [
   {
@@ -79,14 +79,16 @@ export const journeySteps = [
     id: "full-stack",
     year: "2025–2026",
     title: "Becoming Full Stack",
-    text: "Completed a course at Programming Hero and learned the MERN stack (MongoDB, Express.js, React, Node.js). Built full-stack apps like Reparo and BazarDor, plus FitLog, a frontend workout planner.",
-    badges: ["MongoDB", "Express.js", "React", "Node.js", "Programming Hero"],
+    text: "Completed a course at Programming Hero and learned the MERN stack (MongoDB, Express.js, React.js, Node.js, Next.js). Built full-stack apps like Reparo and BazarDor, plus FitLog, a frontend workout planner.",
+    badges: ["MongoDB", "Express.js", "React", "Node.js", "Next.js", "BetterAuth" ,"Programming Hero"],
     visual: "stack",
     stack: [
       { id: "mongodb", name: "MongoDB" },
       { id: "express", name: "Express" },
       { id: "react", name: "React" },
+       { id: "next", name: "Next" },
       { id: "node", name: "Node" },
+      {id: "betterAuth" , name: "BetterAuth"}
     ],
   },
   {

@@ -10,7 +10,7 @@ import JourneyStack from "./JourneyStack";
 export default function JourneyStep({
   step,
   index,
-  projects,
+  // projects,
   contactHref,
   contactButtonLabel,
 }) {
@@ -30,7 +30,7 @@ export default function JourneyStep({
     visual = (
       <JourneyStack
         layers={step.stack}
-        projects={projects}
+        // projects={projects}
         isVisible={isInView}
       />
     );

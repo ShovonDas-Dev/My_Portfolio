@@ -8,7 +8,9 @@
   --muted: #777671;
   --line: rgba(32, 32, 30, 0.12);
   --accent: #c04a8f;
+  --accent-2: #7dd3fc;
   --accent-soft: rgba(255, 87, 51, 0.11);
+  --accent-2-soft: rgba(125, 211, 252, 0.13);
   --shadow: 0 24px 70px rgba(27, 25, 22, 0.08);
   color-scheme: light;
 }
@@ -22,7 +24,9 @@
     --muted: #a09f99;
     --line: rgba(245, 243, 238, 0.13);
     --accent: #c04a8f;
+    --accent-2: #7dd3fc;
     --accent-soft: rgba(255, 101, 66, 0.13);
+    --accent-2-soft: rgba(125, 211, 252, 0.13);
     --shadow: 0 24px 70px rgba(0, 0, 0, 0.23);
     color-scheme: dark;
   }
@@ -36,7 +40,9 @@
   --muted: #a09f99;
   --line: rgba(245, 243, 238, 0.13);
   --accent: #c04a8f;
+  --accent-2: #7dd3fc;
   --accent-soft: rgba(255, 101, 66, 0.13);
+  --accent-2-soft: rgba(125, 211, 252, 0.13);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.23);
   color-scheme: dark;
 }
@@ -49,7 +55,9 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-2-soft: var(--accent-2-soft);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -229,6 +237,200 @@
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.7;
+  }
+
+  /* Reusable typography and card styles for the Education section. */
+  .education-label {
+    font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .education-heading {
+    font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(2.45rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    color: var(--ink);
+  }
+
+  .education-subtitle {
+    font-size: clamp(0.875rem, 1.2vw, 0.9375rem);
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .education-column {
+    --column-accent: var(--accent);
+    --column-soft: var(--accent-soft);
+    min-width: 0;
+  }
+
+  .education-column--courses {
+    --column-accent: var(--accent-2);
+    --column-soft: var(--accent-2-soft);
+  }
+
+  .education-column-title {
+    font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .education-column-subtitle,
+  .education-card-meta {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .education-icon-box {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border: 1px solid var(--column-accent);
+    border-radius: 0.75rem;
+    background-color: var(--column-soft);
+    color: var(--column-accent);
+  }
+
+  .education-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .education-timeline {
+    position: relative;
+    margin-top: 1.75rem;
+    list-style: none;
+  }
+
+  .education-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0;
+    left: 0.3125rem;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      var(--column-accent) 0%,
+      var(--column-accent) 45%,
+      transparent 100%
+    );
+    opacity: 0.55;
+  }
+
+  .education-item {
+    position: relative;
+    padding-left: 2rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .education-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .education-node {
+    position: absolute;
+    top: 0.35rem;
+    left: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--column-accent);
+    box-shadow: 0 0 0 5px var(--column-soft);
+  }
+
+  .education-card {
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background-color: var(--surface);
+    padding: 1.125rem;
+  }
+
+  .education-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .education-period {
+    font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--column-accent);
+  }
+
+  .education-status {
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    background-color: var(--surface-soft);
+    padding-inline: 0.625rem;
+  }
+
+  .education-card-title {
+    font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .education-badge {
+    font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--column-accent);
+    border: 1px solid var(--column-accent);
+    border-radius: 9999px;
+    background-color: var(--column-soft);
+    padding-inline: 0.625rem;
+  }
+
+  .education-chip {
+    font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.625rem;
+    line-height: 1.6;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    background-color: var(--surface-soft);
+    padding-inline: 0.5rem;
+  }
+
+  @media (min-width: 720px) {
+    .education-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+    }
+
+    /* Small playful offset: Courses starts 40px lower on desktop. */
+    .education-column--courses {
+      margin-top: 2.5rem;
+    }
   }
 
   @media (min-width: 640px) {

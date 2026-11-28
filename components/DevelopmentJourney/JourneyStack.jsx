@@ -1,7 +1,7 @@
-import JourneyProjectCards from "./JourneyProjectCards";
+
 
 // MERN layers slide in one by one, followed by the three project cards.
-export default function JourneyStack({ layers, projects, isVisible }) {
+export default function JourneyStack({ layers, isVisible }) {
   return (
     <div className="w-full max-w-[320px]">
       <div
@@ -20,7 +20,8 @@ export default function JourneyStack({ layers, projects, isVisible }) {
       </div>
 
       <div className="mt-4">
-        <JourneyProjectCards projects={projects} />
+        {/* if added some project any time than i can add in this place */}
+        {/* <JourneyProjectCards projects={projects} /> */}
       </div>
     </div>
   );
